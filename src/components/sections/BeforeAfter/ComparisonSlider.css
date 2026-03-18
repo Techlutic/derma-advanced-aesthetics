@@ -1,0 +1,283 @@
+/* ============================================
+   COMPARISON SLIDER STYLES
+   Interactive before/after slider
+   ============================================ */
+
+/* ==========================================
+   BASE STYLES
+   ========================================== */
+
+.comparison-slider {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3/4;
+  max-height: 600px;
+  border-radius: var(--radius-2xl);
+  overflow: hidden;
+  cursor: ew-resize;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y pinch-zoom;
+  background: var(--charcoal);
+}
+
+.comparison-slider:focus {
+  outline: none;
+}
+
+.comparison-slider:focus-visible {
+  outline: 2px solid var(--primary-gold);
+  outline-offset: 4px;
+}
+
+/* ==========================================
+   LOADING SKELETON
+   ========================================== */
+
+.comparison-slider__skeleton {
+  position: absolute;
+  inset: 0;
+  background: var(--charcoal);
+  z-index: 10;
+  transition: opacity 0.5s ease;
+}
+
+.comparison-slider--loaded .comparison-slider__skeleton {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.comparison-slider__skeleton-shimmer {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.05) 50%,
+    transparent 100%
+  );
+  animation: skeletonShimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes skeletonShimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* ==========================================
+   IMAGE LAYERS
+   ========================================== */
+
+.comparison-slider__before,
+.comparison-slider__after {
+  position: absolute;
+  inset: 0;
+}
+
+.comparison-slider__before {
+  z-index: 1;
+}
+
+.comparison-slider__after {
+  z-index: 2;
+  will-change: clip-path;
+}
+
+.comparison-slider__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/* ==========================================
+   LABELS
+   ========================================== */
+
+.comparison-slider__label {
+  position: absolute;
+  top: var(--space-4);
+  padding: var(--space-2) var(--space-4);
+  font-family: var(--font-accent);
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wider);
+  border-radius: var(--radius-full);
+  z-index: 5;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.comparison-slider:hover .comparison-slider__label,
+.comparison-slider--dragging .comparison-slider__label {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.comparison-slider__label--before {
+  left: var(--space-4);
+  background: rgba(0, 0, 0, 0.7);
+  color: var(--pure-white);
+}
+
+.comparison-slider__label--after {
+  right: var(--space-4);
+  background: var(--primary-gold);
+  color: var(--pure-white);
+}
+
+/* ==========================================
+   SLIDER HANDLE
+   ========================================== */
+
+.comparison-slider__handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: ew-resize;
+}
+
+.comparison-slider__handle-line {
+  flex: 1;
+  width: 2px;
+  background: var(--pure-white);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+.comparison-slider__handle-button {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--pure-white);
+  border-radius: 50%;
+  box-shadow: 
+    0 4px 20px rgba(0, 0, 0, 0.3),
+    0 0 0 4px rgba(255, 255, 255, 0.2);
+  flex-shrink: 0;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.comparison-slider__handle-button svg {
+  width: 24px;
+  height: 24px;
+  color: var(--text-dark);
+}
+
+.comparison-slider:hover .comparison-slider__handle-button,
+.comparison-slider--dragging .comparison-slider__handle-button {
+  transform: scale(1.1);
+  box-shadow: 
+    0 6px 30px rgba(0, 0, 0, 0.4),
+    0 0 0 6px rgba(212, 165, 116, 0.3);
+}
+
+.comparison-slider--dragging .comparison-slider__handle-button {
+  background: var(--primary-gold);
+}
+
+.comparison-slider--dragging .comparison-slider__handle-button svg {
+  color: var(--pure-white);
+}
+
+/* ==========================================
+   INSTRUCTIONS
+   ========================================== */
+
+.comparison-slider__instructions {
+  position: absolute;
+  bottom: var(--space-4);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: var(--space-2) var(--space-4);
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: var(--radius-full);
+  z-index: 5;
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+.comparison-slider__instructions span {
+  font-family: var(--font-accent);
+  font-size: var(--text-xs);
+  color: var(--pure-white);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wider);
+}
+
+.comparison-slider:hover .comparison-slider__instructions,
+.comparison-slider--dragging .comparison-slider__instructions {
+  opacity: 0;
+}
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+
+@media (max-width: 768px) {
+  .comparison-slider {
+    aspect-ratio: 3/4;
+    max-height: 500px;
+  }
+  
+  .comparison-slider__handle-button {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .comparison-slider__handle-button svg {
+    width: 20px;
+    height: 20px;
+  }
+  
+  .comparison-slider__label {
+    font-size: var(--text-xs);
+    padding: var(--space-1-5) var(--space-3);
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .comparison-slider__skeleton-shimmer {
+    animation: none;
+  }
+  
+  .comparison-slider__label,
+  .comparison-slider__handle-button,
+  .comparison-slider__instructions {
+    transition: none;
+  }
+}
+
+/* ==========================================
+   TOUCH DEVICES
+   ========================================== */
+
+@media (hover: none) {
+  .comparison-slider__label {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  .comparison-slider__instructions {
+    opacity: 1;
+  }
+}

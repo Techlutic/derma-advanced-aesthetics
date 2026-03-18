@@ -1,0 +1,171 @@
+/**
+ * GlowOrb Styles
+ * ==============
+ * Animated glowing orb component
+ */
+
+/* ==========================================
+   BASE STYLES
+   ========================================== */
+
+.glow-orb {
+  position: absolute;
+  width: var(--orb-size, 300px);
+  height: var(--orb-size, 300px);
+  pointer-events: none;
+  z-index: 0;
+  transform: translate(-50%, -50%);
+}
+
+.glow-orb__inner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 50%;
+  height: 50%;
+  background: var(--orb-color, var(--primary-gold));
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  opacity: var(--orb-opacity, 0.3);
+}
+
+.glow-orb__glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    circle at center,
+    var(--orb-color, var(--primary-gold)) 0%,
+    transparent 70%
+  );
+  filter: blur(var(--orb-blur, 60px));
+  opacity: var(--orb-opacity, 0.3);
+  border-radius: 50%;
+}
+
+/* ==========================================
+   ANIMATIONS
+   ========================================== */
+
+/* Pulse Animation */
+.glow-orb--pulse .glow-orb__glow {
+  animation: orbPulse 4s ease-in-out infinite;
+}
+
+.glow-orb--pulse .glow-orb__inner {
+  animation: orbPulseInner 4s ease-in-out infinite;
+}
+
+@keyframes orbPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: var(--orb-opacity, 0.3);
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: calc(var(--orb-opacity, 0.3) * 1.5);
+  }
+}
+
+@keyframes orbPulseInner {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+}
+
+/* Float Animation */
+.glow-orb--float {
+  animation: orbFloat 8s ease-in-out infinite;
+}
+
+@keyframes orbFloat {
+  0%, 100% {
+    transform: translate(-50%, -50%) translateY(0);
+  }
+  25% {
+    transform: translate(-50%, -50%) translateY(-20px) translateX(10px);
+  }
+  50% {
+    transform: translate(-50%, -50%) translateY(-10px) translateX(-10px);
+  }
+  75% {
+    transform: translate(-50%, -50%) translateY(-30px) translateX(5px);
+  }
+}
+
+/* Morph Animation */
+.glow-orb--morph .glow-orb__glow {
+  animation: orbMorph 10s ease-in-out infinite;
+}
+
+.glow-orb--morph .glow-orb__inner {
+  animation: orbMorphInner 10s ease-in-out infinite;
+}
+
+@keyframes orbMorph {
+  0%, 100% {
+    border-radius: 50%;
+    transform: scale(1) rotate(0deg);
+  }
+  25% {
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    transform: scale(1.1) rotate(90deg);
+  }
+  50% {
+    border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
+    transform: scale(0.95) rotate(180deg);
+  }
+  75% {
+    border-radius: 50% 60% 30% 60% / 30% 60% 70% 40%;
+    transform: scale(1.05) rotate(270deg);
+  }
+}
+
+@keyframes orbMorphInner {
+  0%, 100% {
+    border-radius: 50%;
+  }
+  25% {
+    border-radius: 40% 60% 70% 30% / 40% 50% 50% 60%;
+  }
+  50% {
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  }
+  75% {
+    border-radius: 30% 70% 50% 50% / 50% 40% 60% 50%;
+  }
+}
+
+/* ==========================================
+   GROUP STYLES
+   ========================================== */
+
+.glow-orb-group {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+/* ==========================================
+   REDUCED MOTION
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .glow-orb--pulse .glow-orb__glow,
+  .glow-orb--pulse .glow-orb__inner,
+  .glow-orb--float,
+  .glow-orb--morph .glow-orb__glow,
+  .glow-orb--morph .glow-orb__inner {
+    animation: none;
+  }
+}

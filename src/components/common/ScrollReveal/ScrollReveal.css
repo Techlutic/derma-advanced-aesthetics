@@ -1,0 +1,300 @@
+/* ============================================
+   SCROLL REVEAL STYLES
+   Animation wrapper styles
+   ============================================ */
+
+/* ==========================================
+   BASE STYLES
+   ========================================== */
+
+.scroll-reveal {
+  will-change: opacity, transform;
+}
+
+/* ==========================================
+   FADE UP ANIMATION
+   ========================================== */
+
+.scroll-reveal--fadeUp {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: 
+    opacity var(--reveal-duration, 600ms) var(--ease-luxury),
+    transform var(--reveal-duration, 600ms) var(--ease-luxury);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.scroll-reveal--fadeUp.scroll-reveal--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================
+   FADE IN ANIMATION
+   ========================================== */
+
+.scroll-reveal--fadeIn {
+  opacity: 0;
+  transition: opacity var(--reveal-duration, 600ms) var(--ease-smooth);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.scroll-reveal--fadeIn.scroll-reveal--visible {
+  opacity: 1;
+}
+
+/* ==========================================
+   FADE DOWN ANIMATION
+   ========================================== */
+
+.scroll-reveal--fadeDown {
+  opacity: 0;
+  transform: translateY(-40px);
+  transition: 
+    opacity var(--reveal-duration, 600ms) var(--ease-luxury),
+    transform var(--reveal-duration, 600ms) var(--ease-luxury);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.scroll-reveal--fadeDown.scroll-reveal--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================
+   FADE LEFT ANIMATION
+   ========================================== */
+
+.scroll-reveal--fadeLeft {
+  opacity: 0;
+  transform: translateX(60px);
+  transition: 
+    opacity var(--reveal-duration, 600ms) var(--ease-luxury),
+    transform var(--reveal-duration, 600ms) var(--ease-luxury);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.scroll-reveal--fadeLeft.scroll-reveal--visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ==========================================
+   FADE RIGHT ANIMATION
+   ========================================== */
+
+.scroll-reveal--fadeRight {
+  opacity: 0;
+  transform: translateX(-60px);
+  transition: 
+    opacity var(--reveal-duration, 600ms) var(--ease-luxury),
+    transform var(--reveal-duration, 600ms) var(--ease-luxury);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.scroll-reveal--fadeRight.scroll-reveal--visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ==========================================
+   SCALE UP ANIMATION
+   ========================================== */
+
+.scroll-reveal--scaleUp {
+  opacity: 0;
+  transform: scale(0.9);
+  transition: 
+    opacity var(--reveal-duration, 600ms) var(--ease-luxury),
+    transform var(--reveal-duration, 600ms) var(--ease-bounce);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.scroll-reveal--scaleUp.scroll-reveal--visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ==========================================
+   SLIDE UP ANIMATION (Clip)
+   ========================================== */
+
+.scroll-reveal--slideUp {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path var(--reveal-duration, 600ms) var(--ease-luxury);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.scroll-reveal--slideUp.scroll-reveal--visible {
+  clip-path: inset(0 0 0 0);
+}
+
+/* ==========================================
+   BLUR ANIMATION
+   ========================================== */
+
+.scroll-reveal--blur {
+  opacity: 0;
+  filter: blur(15px);
+  transform: scale(0.95);
+  transition: 
+    opacity var(--reveal-duration, 600ms) var(--ease-luxury),
+    filter var(--reveal-duration, 600ms) var(--ease-luxury),
+    transform var(--reveal-duration, 600ms) var(--ease-luxury);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.scroll-reveal--blur.scroll-reveal--visible {
+  opacity: 1;
+  filter: blur(0);
+  transform: scale(1);
+}
+
+/* ==========================================
+   ROTATE ANIMATION
+   ========================================== */
+
+.scroll-reveal--rotate {
+  opacity: 0;
+  transform: perspective(1000px) rotateX(-45deg) translateY(30px);
+  transform-origin: center bottom;
+  transition: 
+    opacity var(--reveal-duration, 600ms) var(--ease-luxury),
+    transform var(--reveal-duration, 600ms) var(--ease-luxury);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.scroll-reveal--rotate.scroll-reveal--visible {
+  opacity: 1;
+  transform: perspective(1000px) rotateX(0) translateY(0);
+}
+
+/* ==========================================
+   ZOOM ANIMATION
+   ========================================== */
+
+.scroll-reveal--zoom {
+  opacity: 0;
+  transform: scale(1.2);
+  transition: 
+    opacity var(--reveal-duration, 600ms) var(--ease-luxury),
+    transform var(--reveal-duration, 600ms) var(--ease-luxury);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.scroll-reveal--zoom.scroll-reveal--visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ==========================================
+   STAGGERED CHILDREN
+   ========================================== */
+
+.scroll-reveal--stagger .scroll-reveal__item {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: 
+    opacity 0.5s var(--ease-luxury),
+    transform 0.5s var(--ease-luxury);
+  transition-delay: var(--item-delay, 0ms);
+}
+
+.scroll-reveal--stagger.scroll-reveal--visible .scroll-reveal__item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Different stagger animations */
+.scroll-reveal--stagger.scroll-reveal--fadeLeft .scroll-reveal__item {
+  transform: translateX(40px);
+}
+
+.scroll-reveal--stagger.scroll-reveal--fadeLeft.scroll-reveal--visible .scroll-reveal__item {
+  transform: translateX(0);
+}
+
+.scroll-reveal--stagger.scroll-reveal--fadeRight .scroll-reveal__item {
+  transform: translateX(-40px);
+}
+
+.scroll-reveal--stagger.scroll-reveal--fadeRight.scroll-reveal--visible .scroll-reveal__item {
+  transform: translateX(0);
+}
+
+.scroll-reveal--stagger.scroll-reveal--scaleUp .scroll-reveal__item {
+  transform: scale(0.8);
+}
+
+.scroll-reveal--stagger.scroll-reveal--scaleUp.scroll-reveal--visible .scroll-reveal__item {
+  transform: scale(1);
+}
+
+/* ==========================================
+   SCROLL REVEAL GROUP
+   ========================================== */
+
+.scroll-reveal-group {
+  display: contents;
+}
+
+/* ==========================================
+   PARALLAX REVEAL
+   ========================================== */
+
+.parallax-reveal {
+  transform: translateY(calc(var(--parallax-speed, 0.2) * 50px));
+  opacity: 0;
+  transition: 
+    transform 0.8s var(--ease-luxury),
+    opacity 0.8s var(--ease-luxury);
+}
+
+.parallax-reveal--visible {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* ==========================================
+   REDUCED MOTION
+   ========================================== */
+
+.scroll-reveal--reduced-motion {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+  clip-path: none !important;
+  transition: none !important;
+}
+
+.scroll-reveal--reduced-motion .scroll-reveal__item {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal,
+  .scroll-reveal__item,
+  .parallax-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
+}
+
+/* ==========================================
+   INTERSECTION STATES (Debug)
+   ========================================== */
+
+/* Uncomment for debugging
+.scroll-reveal {
+  outline: 2px dashed red;
+}
+
+.scroll-reveal--visible {
+  outline-color: green;
+}
+*/

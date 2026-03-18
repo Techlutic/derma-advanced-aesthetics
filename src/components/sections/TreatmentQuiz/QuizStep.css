@@ -1,0 +1,290 @@
+/* ============================================
+   QUIZ STEP STYLES
+   Individual question step
+   ============================================ */
+
+/* ==========================================
+   BASE STYLES
+   ========================================== */
+
+.quiz-step {
+  padding: var(--space-8);
+}
+
+@media (max-width: 640px) {
+  .quiz-step {
+    padding: var(--space-6) var(--space-4);
+  }
+}
+
+/* ==========================================
+   HEADER
+   ========================================== */
+
+.quiz-step__header {
+  text-align: center;
+  margin-bottom: var(--space-8);
+}
+
+.quiz-step__question {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: var(--font-semibold);
+  color: var(--text-dark);
+  margin-bottom: var(--space-2);
+}
+
+.quiz-step__subtitle {
+  font-size: var(--text-base);
+  color: var(--text-medium);
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .quiz-step__question {
+    font-size: var(--text-xl);
+  }
+  
+  .quiz-step__subtitle {
+    font-size: var(--text-sm);
+  }
+}
+
+/* ==========================================
+   OPTIONS GRID
+   ========================================== */
+
+.quiz-step__options {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.quiz-step__options--few {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.quiz-step__options--many {
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+@media (max-width: 768px) {
+  .quiz-step__options--few {
+    grid-template-columns: 1fr;
+  }
+  
+  .quiz-step__options--many {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .quiz-step__options--many {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================
+   OPTION BUTTON
+   ========================================== */
+
+.quiz-step__option {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: var(--space-6);
+  background: var(--pure-white);
+  border: 2px solid var(--soft-gray);
+  border-radius: var(--radius-xl);
+  cursor: pointer;
+  transition: 
+    border-color 0.3s ease,
+    background-color 0.3s ease,
+    transform 0.3s var(--ease-luxury),
+    box-shadow 0.3s ease;
+  animation: optionFadeIn 0.4s var(--ease-luxury) forwards;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+@keyframes optionFadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.quiz-step__option:hover {
+  border-color: var(--primary-gold);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.quiz-step__option--selected {
+  border-color: var(--primary-gold);
+  background: rgba(212, 165, 116, 0.08);
+  box-shadow: var(--shadow-gold-sm);
+}
+
+.quiz-step__option--selected:hover {
+  transform: translateY(0);
+}
+
+/* Options with descriptions - horizontal layout */
+.quiz-step__options--few .quiz-step__option {
+  flex-direction: column;
+}
+
+/* ==========================================
+   OPTION ICON
+   ========================================== */
+
+.quiz-step__option-icon {
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--soft-gray);
+  border-radius: var(--radius-xl);
+  margin-bottom: var(--space-4);
+  transition: 
+    background-color 0.3s ease,
+    transform 0.3s var(--ease-luxury);
+}
+
+.quiz-step__option:hover .quiz-step__option-icon {
+  background: rgba(212, 165, 116, 0.15);
+  transform: scale(1.05);
+}
+
+.quiz-step__option--selected .quiz-step__option-icon {
+  background: var(--primary-gold);
+}
+
+.quiz-step__option-icon svg {
+  width: 28px;
+  height: 28px;
+  color: var(--primary-gold);
+  transition: color 0.3s ease;
+}
+
+.quiz-step__option--selected .quiz-step__option-icon svg {
+  color: var(--pure-white);
+}
+
+.quiz-step__option-emoji {
+  font-size: var(--text-2xl);
+}
+
+/* ==========================================
+   OPTION CONTENT
+   ========================================== */
+
+.quiz-step__option-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.quiz-step__option-label {
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  font-weight: var(--font-semibold);
+  color: var(--text-dark);
+}
+
+.quiz-step__option-description {
+  font-size: var(--text-sm);
+  color: var(--text-medium);
+  line-height: var(--leading-relaxed);
+}
+
+/* ==========================================
+   SELECTED CHECK
+   ========================================== */
+
+.quiz-step__option-check {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--primary-gold);
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(0);
+  transition: 
+    opacity 0.3s ease,
+    transform 0.3s var(--ease-bounce);
+}
+
+.quiz-step__option--selected .quiz-step__option-check {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.quiz-step__option-check svg {
+  width: 14px;
+  height: 14px;
+  color: var(--pure-white);
+}
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+
+@media (max-width: 640px) {
+  .quiz-step__option {
+    padding: var(--space-4);
+    flex-direction: row;
+    text-align: left;
+    gap: var(--space-4);
+  }
+  
+  .quiz-step__option-icon {
+    width: 50px;
+    height: 50px;
+    margin-bottom: 0;
+    flex-shrink: 0;
+  }
+  
+  .quiz-step__option-icon svg {
+    width: 24px;
+    height: 24px;
+  }
+  
+  .quiz-step__option-emoji {
+    font-size: var(--text-xl);
+  }
+  
+  .quiz-step__option-content {
+    flex: 1;
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .quiz-step__option {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  
+  .quiz-step__option,
+  .quiz-step__option-icon,
+  .quiz-step__option-check {
+    transition: none;
+  }
+  
+  .quiz-step__option:hover {
+    transform: none;
+  }
+}

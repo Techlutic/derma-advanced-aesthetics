@@ -1,0 +1,405 @@
+/* ============================================
+   ANIMATED TEXT STYLES
+   Premium text animation effects
+   ============================================ */
+
+/* ==========================================
+   BASE STYLES
+   ========================================== */
+
+.animated-text {
+  position: relative;
+  display: inline-block;
+}
+
+.animated-text__content,
+.animated-text__inner {
+  display: inline-block;
+}
+
+.animated-text__element {
+  display: inline-block;
+  overflow: hidden;
+}
+
+.animated-text__element--word {
+  margin-right: 0.25em;
+}
+
+.animated-text__element--word:last-child {
+  margin-right: 0;
+}
+
+.animated-text__element--char {
+  /* Individual character */
+}
+
+.animated-text__element--line {
+  display: block;
+}
+
+/* ==========================================
+   FADE UP ANIMATION
+   ========================================== */
+
+.animated-text--fadeUp .animated-text__content,
+.animated-text--fadeUp .animated-text__inner {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: 
+    opacity var(--animation-duration, 600ms) var(--ease-luxury),
+    transform var(--animation-duration, 600ms) var(--ease-luxury);
+  transition-delay: var(--element-delay, var(--animation-delay, 0ms));
+}
+
+.animated-text--fadeUp.animated-text--animate .animated-text__content,
+.animated-text--fadeUp.animated-text--animate .animated-text__inner {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================
+   FADE IN ANIMATION
+   ========================================== */
+
+.animated-text--fadeIn .animated-text__content,
+.animated-text--fadeIn .animated-text__inner {
+  opacity: 0;
+  transition: opacity var(--animation-duration, 600ms) var(--ease-smooth);
+  transition-delay: var(--element-delay, var(--animation-delay, 0ms));
+}
+
+.animated-text--fadeIn.animated-text--animate .animated-text__content,
+.animated-text--fadeIn.animated-text--animate .animated-text__inner {
+  opacity: 1;
+}
+
+/* ==========================================
+   SLIDE UP ANIMATION
+   ========================================== */
+
+.animated-text--slideUp .animated-text__element {
+  overflow: hidden;
+}
+
+.animated-text--slideUp .animated-text__inner {
+  display: inline-block;
+  transform: translateY(100%);
+  transition: transform var(--animation-duration, 600ms) var(--ease-luxury);
+  transition-delay: var(--element-delay, var(--animation-delay, 0ms));
+}
+
+.animated-text--slideUp.animated-text--animate .animated-text__inner {
+  transform: translateY(0);
+}
+
+/* ==========================================
+   SLIDE LEFT ANIMATION
+   ========================================== */
+
+.animated-text--slideLeft .animated-text__content,
+.animated-text--slideLeft .animated-text__inner {
+  opacity: 0;
+  transform: translateX(50px);
+  transition: 
+    opacity var(--animation-duration, 600ms) var(--ease-luxury),
+    transform var(--animation-duration, 600ms) var(--ease-luxury);
+  transition-delay: var(--element-delay, var(--animation-delay, 0ms));
+}
+
+.animated-text--slideLeft.animated-text--animate .animated-text__content,
+.animated-text--slideLeft.animated-text--animate .animated-text__inner {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ==========================================
+   SLIDE RIGHT ANIMATION
+   ========================================== */
+
+.animated-text--slideRight .animated-text__content,
+.animated-text--slideRight .animated-text__inner {
+  opacity: 0;
+  transform: translateX(-50px);
+  transition: 
+    opacity var(--animation-duration, 600ms) var(--ease-luxury),
+    transform var(--animation-duration, 600ms) var(--ease-luxury);
+  transition-delay: var(--element-delay, var(--animation-delay, 0ms));
+}
+
+.animated-text--slideRight.animated-text--animate .animated-text__content,
+.animated-text--slideRight.animated-text--animate .animated-text__inner {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ==========================================
+   ROTATE IN ANIMATION
+   ========================================== */
+
+.animated-text--rotateIn .animated-text__element {
+  perspective: 1000px;
+  overflow: visible;
+}
+
+.animated-text--rotateIn .animated-text__inner {
+  display: inline-block;
+  opacity: 0;
+  transform: rotateX(-90deg) translateY(20px);
+  transform-origin: center bottom;
+  transition: 
+    opacity var(--animation-duration, 600ms) var(--ease-luxury),
+    transform var(--animation-duration, 600ms) var(--ease-luxury);
+  transition-delay: var(--element-delay, var(--animation-delay, 0ms));
+}
+
+.animated-text--rotateIn.animated-text--animate .animated-text__inner {
+  opacity: 1;
+  transform: rotateX(0) translateY(0);
+}
+
+/* ==========================================
+   WAVE ANIMATION
+   ========================================== */
+
+.animated-text--wave .animated-text__inner {
+  display: inline-block;
+  animation: waveText 1s ease-in-out infinite;
+  animation-delay: calc(var(--index, 0) * 0.05s);
+  animation-play-state: paused;
+}
+
+.animated-text--wave.animated-text--animate .animated-text__inner {
+  animation-play-state: running;
+}
+
+@keyframes waveText {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* ==========================================
+   TYPEWRITER ANIMATION
+   ========================================== */
+
+.animated-text--typewriter {
+  display: inline-flex;
+  align-items: center;
+}
+
+.animated-text__typewriter {
+  display: inline-flex;
+  align-items: center;
+}
+
+.animated-text__cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background-color: var(--primary-gold);
+  margin-left: 2px;
+  animation: cursorBlink 1s step-end infinite;
+}
+
+@keyframes cursorBlink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.animated-text--complete .animated-text__cursor {
+  animation: cursorBlink 1s step-end infinite 2s;
+}
+
+/* ==========================================
+   GRADIENT ANIMATION
+   ========================================== */
+
+.animated-text--gradient .animated-text__content,
+.animated-text--gradient .animated-text__inner {
+  background: var(--gradient-text-gold);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientFlow 4s ease infinite;
+}
+
+@keyframes gradientFlow {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* ==========================================
+   BLUR REVEAL ANIMATION
+   ========================================== */
+
+.animated-text--blur .animated-text__content,
+.animated-text--blur .animated-text__inner {
+  opacity: 0;
+  filter: blur(10px);
+  transform: scale(0.9);
+  transition: 
+    opacity var(--animation-duration, 600ms) var(--ease-luxury),
+    filter var(--animation-duration, 600ms) var(--ease-luxury),
+    transform var(--animation-duration, 600ms) var(--ease-luxury);
+  transition-delay: var(--element-delay, var(--animation-delay, 0ms));
+}
+
+.animated-text--blur.animated-text--animate .animated-text__content,
+.animated-text--blur.animated-text--animate .animated-text__inner {
+  opacity: 1;
+  filter: blur(0);
+  transform: scale(1);
+}
+
+/* ==========================================
+   SCALE IN ANIMATION
+   ========================================== */
+
+.animated-text--scaleIn .animated-text__content,
+.animated-text--scaleIn .animated-text__inner {
+  opacity: 0;
+  transform: scale(0.5);
+  transition: 
+    opacity var(--animation-duration, 600ms) var(--ease-bounce),
+    transform var(--animation-duration, 600ms) var(--ease-bounce);
+  transition-delay: var(--element-delay, var(--animation-delay, 0ms));
+}
+
+.animated-text--scaleIn.animated-text--animate .animated-text__content,
+.animated-text--scaleIn.animated-text--animate .animated-text__inner {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ==========================================
+   FLIP ANIMATION
+   ========================================== */
+
+.animated-text--flip .animated-text__element {
+  perspective: 1000px;
+}
+
+.animated-text--flip .animated-text__inner {
+  display: inline-block;
+  backface-visibility: hidden;
+  transform: rotateY(180deg);
+  opacity: 0;
+  transition: 
+    opacity var(--animation-duration, 600ms) var(--ease-luxury),
+    transform var(--animation-duration, 600ms) var(--ease-luxury);
+  transition-delay: var(--element-delay, var(--animation-delay, 0ms));
+}
+
+.animated-text--flip.animated-text--animate .animated-text__inner {
+  transform: rotateY(0);
+  opacity: 1;
+}
+
+/* ==========================================
+   ELASTIC ANIMATION
+   ========================================== */
+
+.animated-text--elastic .animated-text__inner {
+  display: inline-block;
+  opacity: 0;
+  transform: scale(0) translateY(20px);
+  transition: 
+    opacity 0.4s ease,
+    transform 0.8s var(--ease-elastic);
+  transition-delay: var(--element-delay, var(--animation-delay, 0ms));
+}
+
+.animated-text--elastic.animated-text--animate .animated-text__inner {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+/* ==========================================
+   SPLIT BY LINES SPECIFIC
+   ========================================== */
+
+.animated-text--split-lines .animated-text__element {
+  display: block;
+  overflow: hidden;
+}
+
+.animated-text--split-lines .animated-text__inner {
+  display: block;
+}
+
+/* ==========================================
+   HOVER STATE
+   ========================================== */
+
+.animated-text[data-hover="true"]:hover .animated-text__inner {
+  color: var(--primary-gold);
+}
+
+/* ==========================================
+   REDUCED MOTION
+   ========================================== */
+
+.animated-text--reduced-motion .animated-text__content,
+.animated-text--reduced-motion .animated-text__inner {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+  animation: none !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animated-text__content,
+  .animated-text__inner {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    animation: none !important;
+    transition: color 0.2s ease !important;
+  }
+  
+  .animated-text__cursor {
+    animation: none !important;
+    opacity: 1;
+  }
+}
+
+/* ==========================================
+   HEADLINE PRESETS
+   ========================================== */
+
+.animated-headline {
+  overflow: hidden;
+}
+
+.animated-headline .animated-text__element {
+  overflow: hidden;
+}
+
+.animated-headline .animated-text__inner {
+  display: inline-block;
+  transform: translateY(100%);
+  opacity: 0;
+  transition: 
+    transform 0.8s var(--ease-luxury),
+    opacity 0.8s var(--ease-luxury);
+  transition-delay: var(--element-delay, 0ms);
+}
+
+.animated-headline.animated-text--animate .animated-text__inner {
+  transform: translateY(0);
+  opacity: 1;
+}

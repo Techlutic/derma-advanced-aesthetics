@@ -1,0 +1,576 @@
+/* ============================================
+   BOOKING CTA SECTION
+   Full-width luxury call-to-action
+   ============================================ */
+
+/* ==========================================
+   SECTION CONTAINER
+   ========================================== */
+
+.booking-cta {
+  position: relative;
+  overflow: hidden;
+  background: var(--gradient-luxury);
+  padding: var(--section-padding-xl) 0;
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+}
+
+/* ==========================================
+   BACKGROUND EFFECTS
+   ========================================== */
+
+.booking-cta__bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Aurora Gradient Orbs */
+.booking-cta__aurora {
+  position: absolute;
+  inset: 0;
+}
+
+.booking-cta__aurora-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  animation: auroraFloat 20s ease-in-out infinite;
+}
+
+.booking-cta__aurora-orb--1 {
+  width: 600px;
+  height: 600px;
+  top: -20%;
+  left: -10%;
+  background: radial-gradient(circle, rgba(212, 165, 116, 0.4) 0%, transparent 70%);
+  animation-delay: 0s;
+}
+
+.booking-cta__aurora-orb--2 {
+  width: 500px;
+  height: 500px;
+  bottom: -15%;
+  right: -10%;
+  background: radial-gradient(circle, rgba(232, 180, 184, 0.35) 0%, transparent 70%);
+  animation-delay: -7s;
+}
+
+.booking-cta__aurora-orb--3 {
+  width: 400px;
+  height: 400px;
+  top: 50%;
+  left: 60%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(78, 205, 196, 0.25) 0%, transparent 70%);
+  animation-delay: -14s;
+}
+
+@keyframes auroraFloat {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.6;
+  }
+  33% {
+    transform: translate(30px, -30px) scale(1.1);
+    opacity: 0.8;
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.95);
+    opacity: 0.5;
+  }
+}
+
+/* Gradient Mesh */
+.booking-cta__mesh {
+  position: absolute;
+  inset: 0;
+  background: var(--gradient-mesh-dark);
+  opacity: 0.5;
+}
+
+/* Floating Particles */
+.booking-cta__particles {
+  position: absolute;
+  inset: 0;
+}
+
+.booking-cta__particle {
+  position: absolute;
+  left: var(--particle-x);
+  top: var(--particle-y);
+  width: var(--particle-size);
+  height: var(--particle-size);
+  background: var(--primary-gold);
+  border-radius: 50%;
+  opacity: 0.3;
+  animation: particleDrift var(--particle-duration) ease-in-out infinite;
+  animation-delay: var(--particle-delay);
+}
+
+@keyframes particleDrift {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.3;
+  }
+  25% {
+    transform: translate(20px, -30px) scale(1.2);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translate(-10px, -60px) scale(0.8);
+    opacity: 0.2;
+  }
+  75% {
+    transform: translate(-30px, -30px) scale(1.1);
+    opacity: 0.4;
+  }
+}
+
+/* Decorative Shapes */
+.booking-cta__shapes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.booking-cta__shape {
+  position: absolute;
+  border: 1px solid rgba(212, 165, 116, 0.2);
+  border-radius: 50%;
+  animation: shapeRotate 30s linear infinite;
+}
+
+.booking-cta__shape--1 {
+  width: 300px;
+  height: 300px;
+  top: 10%;
+  right: 5%;
+}
+
+.booking-cta__shape--2 {
+  width: 200px;
+  height: 200px;
+  bottom: 15%;
+  left: 10%;
+  animation-direction: reverse;
+  animation-duration: 25s;
+}
+
+.booking-cta__shape--3 {
+  width: 150px;
+  height: 150px;
+  top: 60%;
+  right: 20%;
+  animation-duration: 20s;
+}
+
+@keyframes shapeRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================
+   CONTENT
+   ========================================== */
+
+.booking-cta__content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Eyebrow */
+.booking-cta__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-5);
+  background: rgba(212, 165, 116, 0.15);
+  border: 1px solid rgba(212, 165, 116, 0.3);
+  border-radius: var(--radius-full);
+  font-family: var(--font-accent);
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  color: var(--primary-gold-light);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wider);
+  margin-bottom: var(--space-6);
+}
+
+.booking-cta__eyebrow-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--primary-gold);
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* Title */
+.booking-cta__title {
+  font-family: var(--font-display);
+  font-size: var(--text-5xl);
+  font-weight: var(--font-bold);
+  color: var(--text-white);
+  line-height: var(--leading-tight);
+  margin-bottom: var(--space-6);
+}
+
+.booking-cta__title .text-gradient {
+  background: var(--gradient-gold);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientText 4s ease infinite;
+}
+
+/* Subtitle */
+.booking-cta__subtitle {
+  font-size: var(--text-xl);
+  color: var(--text-light);
+  line-height: var(--leading-relaxed);
+  margin: 0 auto var(--space-10);
+  max-width: 700px;
+}
+
+/* ==========================================
+   BENEFITS
+   ========================================== */
+
+.booking-cta__benefits {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-8);
+  margin-bottom: var(--space-8);
+  list-style: none;
+  padding: 0;
+}
+
+.booking-cta__benefit {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-cream);
+  font-size: var(--text-base);
+  opacity: 0;
+  animation: benefitReveal 0.5s var(--ease-luxury) forwards;
+  animation-delay: calc(0.4s + var(--benefit-index) * 0.1s);
+}
+
+@keyframes benefitReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.booking-cta--visible .booking-cta__benefit {
+  animation-play-state: running;
+}
+
+.booking-cta__benefit-icon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  color: var(--accent-teal);
+}
+
+.booking-cta__benefit-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ==========================================
+   URGENCY
+   ========================================== */
+
+.booking-cta__urgency {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-5);
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: var(--radius-full);
+  margin-bottom: var(--space-8);
+}
+
+.booking-cta__urgency-pulse {
+  width: 10px;
+  height: 10px;
+  background: #EF4444;
+  border-radius: 50%;
+  animation: urgencyPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes urgencyPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4);
+  }
+  50% {
+    transform: scale(1.1);
+    box-shadow: 0 0 0 8px rgba(239, 68, 68, 0);
+  }
+}
+
+.booking-cta__urgency-text {
+  font-size: var(--text-sm);
+  color: var(--text-cream);
+}
+
+.booking-cta__urgency-text strong {
+  color: #EF4444;
+  font-weight: var(--font-bold);
+}
+
+/* ==========================================
+   BUTTONS
+   ========================================== */
+
+.booking-cta__buttons {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-10);
+  flex-wrap: wrap;
+}
+
+/* ==========================================
+   TRUST BADGES
+   ========================================== */
+
+.booking-cta__trust {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+  margin-bottom: var(--space-8);
+  padding: var(--space-6) 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.booking-cta__trust-badge {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  opacity: 0;
+  animation: badgeFade 0.5s var(--ease-smooth) forwards;
+  animation-delay: calc(0.6s + var(--badge-index) * 0.1s);
+}
+
+@keyframes badgeFade {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.booking-cta--visible .booking-cta__trust-badge {
+  animation-play-state: running;
+}
+
+.booking-cta__trust-icon {
+  font-size: var(--text-xl);
+}
+
+.booking-cta__trust-text {
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  color: var(--text-light);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+}
+
+/* ==========================================
+   CONTACT INFO
+   ========================================== */
+
+.booking-cta__contact {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.booking-cta__contact-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--text-light);
+  text-decoration: none;
+  transition: var(--transition-base);
+}
+
+.booking-cta__contact-item:hover {
+  color: var(--primary-gold);
+}
+
+.booking-cta__contact-item svg {
+  width: 16px;
+  height: 16px;
+}
+
+.booking-cta__contact-divider {
+  color: var(--text-muted);
+}
+
+/* ==========================================
+   VARIANTS
+   ========================================== */
+
+/* Minimal variant */
+.booking-cta--minimal {
+  min-height: auto;
+  padding: var(--section-padding-md) 0;
+}
+
+.booking-cta--minimal .booking-cta__aurora,
+.booking-cta--minimal .booking-cta__particles,
+.booking-cta--minimal .booking-cta__shapes {
+  display: none;
+}
+
+/* Compact variant */
+.booking-cta--compact {
+  min-height: auto;
+  padding: var(--section-padding-sm) 0;
+}
+
+.booking-cta--compact .booking-cta__title {
+  font-size: var(--text-3xl);
+}
+
+.booking-cta--compact .booking-cta__subtitle {
+  font-size: var(--text-base);
+}
+
+.booking-cta--compact .booking-cta__benefits,
+.booking-cta--compact .booking-cta__trust,
+.booking-cta--compact .booking-cta__contact {
+  display: none;
+}
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+
+@media (max-width: 1024px) {
+  .booking-cta {
+    min-height: auto;
+    padding: var(--section-padding-lg) 0;
+  }
+
+  .booking-cta__title {
+    font-size: var(--text-4xl);
+  }
+}
+
+@media (max-width: 768px) {
+  .booking-cta {
+    padding: var(--section-padding-md) 0;
+  }
+
+  .booking-cta__title {
+    font-size: var(--text-3xl);
+  }
+
+  .booking-cta__subtitle {
+    font-size: var(--text-lg);
+    margin-bottom: var(--space-8);
+  }
+
+  .booking-cta__benefits {
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .booking-cta__buttons {
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .booking-cta__trust {
+    gap: var(--space-4);
+  }
+
+  .booking-cta__contact {
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .booking-cta__contact-divider {
+    display: none;
+  }
+
+  .booking-cta__aurora-orb {
+    filter: blur(60px);
+  }
+
+  .booking-cta__shapes {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .booking-cta__title {
+    font-size: var(--text-2xl);
+  }
+
+  .booking-cta__subtitle {
+    font-size: var(--text-base);
+  }
+
+  .booking-cta__eyebrow {
+    font-size: var(--text-xs);
+    padding: var(--space-1-5) var(--space-4);
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .booking-cta__aurora-orb,
+  .booking-cta__particle,
+  .booking-cta__shape,
+  .booking-cta__eyebrow-dot,
+  .booking-cta__urgency-pulse {
+    animation: none;
+  }
+
+  .booking-cta__benefit,
+  .booking-cta__trust-badge {
+    opacity: 1;
+    animation: none;
+  }
+
+  .booking-cta__title .text-gradient {
+    animation: none;
+  }
+}

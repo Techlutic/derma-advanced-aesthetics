@@ -1,0 +1,185 @@
+/* ============================================
+   WHATSAPP BUTTON
+   Floating WhatsApp contact
+   ============================================ */
+
+/* ==========================================
+   CONTAINER
+   ========================================== */
+
+.whatsapp-button {
+  position: fixed;
+  z-index: var(--z-popover);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.whatsapp-button--bottom-left {
+  bottom: var(--space-6);
+  left: var(--space-6);
+  flex-direction: row-reverse;
+}
+
+.whatsapp-button--bottom-right {
+  bottom: var(--space-6);
+  right: var(--space-6);
+}
+
+/* ==========================================
+   BUTTON LINK
+   ========================================== */
+
+.whatsapp-button__link {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #25D366;
+  border-radius: var(--radius-full);
+  color: var(--pure-white);
+  text-decoration: none;
+  box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+  transition: var(--transition-base);
+}
+
+.whatsapp-button__link:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 30px rgba(37, 211, 102, 0.5);
+}
+
+/* ==========================================
+   ICON
+   ========================================== */
+
+.whatsapp-button__icon {
+  width: 30px;
+  height: 30px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ==========================================
+   PULSE ANIMATION
+   ========================================== */
+
+.whatsapp-button__pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-full);
+  background: #25D366;
+  animation: whatsappPulse 2s ease-in-out infinite;
+}
+
+@keyframes whatsappPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+
+/* ==========================================
+   TOOLTIP
+   ========================================== */
+
+.whatsapp-button__tooltip {
+  position: relative;
+  padding: var(--space-2) var(--space-4);
+  background: var(--charcoal);
+  border-radius: var(--radius-lg);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(10px);
+  transition: all 0.3s var(--ease-luxury);
+  pointer-events: none;
+}
+
+.whatsapp-button--bottom-left .whatsapp-button__tooltip {
+  transform: translateX(-10px);
+}
+
+.whatsapp-button__tooltip--visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.whatsapp-button__tooltip span {
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  color: var(--text-white);
+}
+
+.whatsapp-button__tooltip-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-style: solid;
+}
+
+.whatsapp-button--bottom-right .whatsapp-button__tooltip-arrow {
+  right: -6px;
+  border-width: 6px 0 6px 6px;
+  border-color: transparent transparent transparent var(--charcoal);
+}
+
+.whatsapp-button--bottom-left .whatsapp-button__tooltip-arrow {
+  left: -6px;
+  border-width: 6px 6px 6px 0;
+  border-color: transparent var(--charcoal) transparent transparent;
+}
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+
+@media (max-width: 768px) {
+  .whatsapp-button {
+    bottom: calc(var(--space-6) + 70px); /* Account for mobile sticky bar */
+  }
+
+  .whatsapp-button--bottom-left {
+    left: var(--space-4);
+  }
+
+  .whatsapp-button--bottom-right {
+    right: var(--space-4);
+  }
+
+  .whatsapp-button__link {
+    width: 52px;
+    height: 52px;
+  }
+
+  .whatsapp-button__icon {
+    width: 26px;
+    height: 26px;
+  }
+
+  /* Hide tooltip on mobile - tap is obvious */
+  .whatsapp-button__tooltip {
+    display: none;
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-button__pulse {
+    animation: none;
+  }
+
+  .whatsapp-button__link,
+  .whatsapp-button__tooltip {
+    transition: none;
+  }
+}

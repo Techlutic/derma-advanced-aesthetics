@@ -1,0 +1,357 @@
+/* ============================================
+   STICKY BOOKING BAR
+   Quick booking widget
+   ============================================ */
+
+/* ==========================================
+   DESKTOP VERSION
+   ========================================== */
+
+.sticky-booking-bar--desktop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-sticky);
+  background: var(--gradient-glass);
+  backdrop-filter: blur(var(--blur-xl));
+  -webkit-backdrop-filter: blur(var(--blur-xl));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-100%);
+  animation: slideDown 0.5s var(--ease-luxury) forwards;
+  display: none;
+}
+
+@keyframes slideDown {
+  to {
+    transform: translateY(0);
+  }
+}
+
+@media (min-width: 769px) {
+  .sticky-booking-bar--desktop {
+    display: block;
+  }
+}
+
+.sticky-booking-bar__container {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: var(--space-3) var(--space-6);
+}
+
+/* ==========================================
+   BRAND
+   ========================================== */
+
+.sticky-booking-bar__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
+.sticky-booking-bar__logo {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gradient-gold);
+  border-radius: var(--radius-lg);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: var(--font-bold);
+  color: var(--rich-black);
+}
+
+.sticky-booking-bar__brand-text {
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  color: var(--text-white);
+  white-space: nowrap;
+}
+
+/* ==========================================
+   FIELD / SELECT
+   ========================================== */
+
+.sticky-booking-bar__field {
+  position: relative;
+  flex: 1;
+  max-width: 200px;
+}
+
+.sticky-booking-bar__select {
+  width: 100%;
+  padding: var(--space-2) var(--space-10) var(--space-2) var(--space-3);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-lg);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--text-white);
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: var(--transition-base);
+}
+
+.sticky-booking-bar__select:focus {
+  outline: none;
+  border-color: var(--primary-gold);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.sticky-booking-bar__select option {
+  background: var(--charcoal);
+  color: var(--text-white);
+}
+
+.sticky-booking-bar__select-arrow {
+  position: absolute;
+  right: var(--space-3);
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--text-light);
+}
+
+.sticky-booking-bar__select-arrow svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ==========================================
+   QUICK DATES
+   ========================================== */
+
+.sticky-booking-bar__dates {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.sticky-booking-bar__date {
+  padding: var(--space-2) var(--space-3);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: var(--font-medium);
+  color: var(--text-light);
+  cursor: pointer;
+  transition: var(--transition-base);
+  white-space: nowrap;
+}
+
+.sticky-booking-bar__date:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--primary-gold);
+  color: var(--text-white);
+}
+
+.sticky-booking-bar__date--selected {
+  background: var(--primary-gold);
+  border-color: var(--primary-gold);
+  color: var(--rich-black);
+}
+
+.sticky-booking-bar__date--selected:hover {
+  background: var(--primary-gold-light);
+  color: var(--rich-black);
+}
+
+/* ==========================================
+   BOOK BUTTON
+   ========================================== */
+
+.sticky-booking-bar__book-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2-5) var(--space-5);
+  background: var(--gradient-gold);
+  border-radius: var(--radius-lg);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  color: var(--rich-black);
+  text-decoration: none;
+  transition: var(--transition-base);
+  white-space: nowrap;
+}
+
+.sticky-booking-bar__book-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-gold-md);
+}
+
+.sticky-booking-bar__book-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ==========================================
+   PHONE
+   ========================================== */
+
+.sticky-booking-bar__phone {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-full);
+  color: var(--text-white);
+  text-decoration: none;
+  transition: var(--transition-base);
+}
+
+.sticky-booking-bar__phone:hover {
+  background: var(--primary-gold);
+  border-color: var(--primary-gold);
+  color: var(--rich-black);
+}
+
+.sticky-booking-bar__phone svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ==========================================
+   CONTROLS
+   ========================================== */
+
+.sticky-booking-bar__controls {
+  display: flex;
+  gap: var(--space-1);
+  margin-left: auto;
+}
+
+.sticky-booking-bar__control-btn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-full);
+  color: var(--text-light);
+  cursor: pointer;
+  transition: var(--transition-base);
+}
+
+.sticky-booking-bar__control-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-white);
+}
+
+.sticky-booking-bar__control-btn--close:hover {
+  background: rgba(239, 68, 68, 0.2);
+  color: #EF4444;
+}
+
+.sticky-booking-bar__control-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ==========================================
+   MINIMIZED STATE
+   ========================================== */
+
+.sticky-booking-bar--minimized .sticky-booking-bar__container {
+  padding: var(--space-2) var(--space-6);
+}
+
+/* ==========================================
+   MOBILE VERSION
+   ========================================== */
+
+.sticky-booking-bar--mobile {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-sticky);
+  padding: var(--space-3);
+  background: var(--rich-black);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  gap: var(--space-3);
+  animation: slideUp 0.4s var(--ease-luxury);
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .sticky-booking-bar--mobile {
+    display: flex;
+  }
+}
+
+.sticky-booking-bar__mobile-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  text-decoration: none;
+  transition: var(--transition-base);
+}
+
+.sticky-booking-bar__mobile-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.sticky-booking-bar__mobile-btn--primary {
+  background: var(--gradient-gold);
+  color: var(--rich-black);
+}
+
+.sticky-booking-bar__mobile-btn--secondary {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--text-white);
+}
+
+/* ==========================================
+   REDUCED MOTION
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .sticky-booking-bar--desktop,
+  .sticky-booking-bar--mobile {
+    animation: none;
+    transform: none;
+  }
+
+  .sticky-booking-bar__book-btn,
+  .sticky-booking-bar__date,
+  .sticky-booking-bar__phone,
+  .sticky-booking-bar__control-btn {
+    transition: none;
+  }
+}

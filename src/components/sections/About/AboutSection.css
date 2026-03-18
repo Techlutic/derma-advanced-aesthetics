@@ -1,0 +1,562 @@
+/* ============================================
+   ABOUT SECTION STYLES
+   Premium about section with asymmetric layout
+   ============================================ */
+
+/* ==========================================
+   BASE STYLES
+   ========================================== */
+
+.about-section {
+  position: relative;
+  background: var(--cream);
+  overflow: hidden;
+}
+
+.about-section__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-16);
+  align-items: center;
+}
+
+@media (max-width: 1024px) {
+  .about-section__grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-12);
+  }
+}
+
+/* ==========================================
+   IMAGES COLUMN
+   ========================================== */
+
+.about-section__images {
+  position: relative;
+  height: 100%;
+  min-height: 600px;
+}
+
+@media (max-width: 1024px) {
+  .about-section__images {
+    min-height: 500px;
+    order: -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .about-section__images {
+    min-height: 400px;
+  }
+}
+
+/* Main Image Container */
+.about-section__main-image {
+  position: relative;
+  width: 85%;
+  max-width: 500px;
+  z-index: 2;
+}
+
+@media (max-width: 1024px) {
+  .about-section__main-image {
+    width: 80%;
+    max-width: 450px;
+    margin: 0 auto;
+  }
+}
+
+/* Image Reveal Animation (Curtain Effect) */
+.about-section__image-reveal {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-2xl);
+}
+
+.about-section__image-reveal::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--primary-gold);
+  z-index: 10;
+  transform: scaleX(1);
+  transform-origin: right;
+  transition: transform 1s var(--ease-luxury);
+  transition-delay: 0.2s;
+}
+
+.about-section__main-image--visible .about-section__image-reveal::before {
+  transform: scaleX(0);
+}
+
+.about-section__image-wrapper {
+  position: relative;
+  aspect-ratio: 3/4;
+  overflow: hidden;
+}
+
+.about-section__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.1);
+  transition: transform 1.2s var(--ease-luxury);
+  transition-delay: 0.4s;
+}
+
+.about-section__main-image--visible .about-section__image {
+  transform: scale(1);
+}
+
+/* Experience Badge */
+.about-section__experience-badge {
+  position: absolute;
+  bottom: -30px;
+  right: -30px;
+  width: 140px;
+  height: 140px;
+  background: var(--gradient-gold);
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-shadow: var(--shadow-gold-lg);
+  z-index: 5;
+  opacity: 0;
+  transform: scale(0) rotate(-20deg);
+  transition: 
+    opacity 0.6s var(--ease-bounce),
+    transform 0.6s var(--ease-bounce);
+  transition-delay: 0.8s;
+}
+
+.about-section__main-image--visible .about-section__experience-badge {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+.about-section__experience-value {
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  font-weight: var(--font-bold);
+  color: var(--pure-white);
+  line-height: 1;
+}
+
+.about-section__experience-label {
+  font-family: var(--font-accent);
+  font-size: var(--text-xs);
+  font-weight: var(--font-medium);
+  color: rgba(255, 255, 255, 0.9);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  margin-top: var(--space-1);
+}
+
+@media (max-width: 640px) {
+  .about-section__experience-badge {
+    width: 110px;
+    height: 110px;
+    bottom: -20px;
+    right: -10px;
+  }
+  
+  .about-section__experience-value {
+    font-size: var(--text-2xl);
+  }
+  
+  .about-section__experience-label {
+    font-size: 10px;
+  }
+}
+
+/* Floating Accent Images */
+.about-section__float-image {
+  position: absolute;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-xl);
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.8s var(--ease-luxury), transform 0.1s ease-out;
+}
+
+.about-section--visible .about-section__float-image {
+  opacity: 1;
+}
+
+.about-section__float-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about-section__float-image--1 {
+  width: 180px;
+  height: 220px;
+  top: 10%;
+  right: 0;
+  transition-delay: 1s;
+}
+
+.about-section__float-image--2 {
+  width: 150px;
+  height: 180px;
+  bottom: 15%;
+  left: 5%;
+  transition-delay: 1.2s;
+}
+
+@media (max-width: 1024px) {
+  .about-section__float-image--1 {
+    width: 140px;
+    height: 170px;
+    top: 5%;
+    right: 5%;
+  }
+  
+  .about-section__float-image--2 {
+    width: 120px;
+    height: 150px;
+    bottom: 10%;
+    left: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .about-section__float-image {
+    display: none;
+  }
+}
+
+/* Decorative Elements */
+.about-section__decoration {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.about-section__decoration--dots {
+  width: 100px;
+  height: 100px;
+  top: 20%;
+  left: 0;
+  background-image: radial-gradient(var(--primary-gold) 2px, transparent 2px);
+  background-size: 15px 15px;
+  opacity: 0.3;
+}
+
+.about-section__decoration--circle {
+  width: 250px;
+  height: 250px;
+  bottom: 5%;
+  right: 10%;
+  border: 1px solid var(--primary-gold);
+  border-radius: 50%;
+  opacity: 0.2;
+}
+
+/* ==========================================
+   CONTENT COLUMN
+   ========================================== */
+
+.about-section__content {
+  position: relative;
+  z-index: 2;
+}
+
+/* Text Content */
+.about-section__text {
+  margin-bottom: var(--space-10);
+}
+
+.about-section__text p {
+  font-size: var(--text-lg);
+  line-height: var(--leading-relaxed);
+  color: var(--text-medium);
+  margin-bottom: var(--space-5);
+}
+
+.about-section__text p:last-child {
+  margin-bottom: 0;
+}
+
+/* ==========================================
+   FEATURES GRID
+   ========================================== */
+
+.about-section__features {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-6);
+  margin-bottom: var(--space-10);
+}
+
+@media (max-width: 640px) {
+  .about-section__features {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+}
+
+.about-section__feature {
+  display: flex;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  background: var(--pure-white);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+  transition: 
+    transform 0.3s var(--ease-luxury),
+    box-shadow 0.3s ease;
+}
+
+.about-section__feature:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.about-section__feature-icon {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gradient-gold);
+  border-radius: var(--radius-lg);
+  color: var(--pure-white);
+}
+
+.about-section__feature-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.about-section__feature-content {
+  flex: 1;
+}
+
+.about-section__feature-title {
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  font-weight: var(--font-semibold);
+  color: var(--text-dark);
+  margin-bottom: var(--space-1);
+}
+
+.about-section__feature-description {
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
+  color: var(--text-medium);
+  margin: 0;
+}
+
+/* ==========================================
+   PHILOSOPHY ACCORDION
+   ========================================== */
+
+.about-section__philosophy {
+  margin-bottom: var(--space-10);
+}
+
+.about-section__philosophy-heading {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--font-semibold);
+  color: var(--text-dark);
+  margin-bottom: var(--space-4);
+}
+
+.about-section__philosophy-item {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.about-section__philosophy-item:first-of-type {
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.about-section__philosophy-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) 0;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: var(--font-medium);
+  color: var(--text-dark);
+  text-align: left;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.about-section__philosophy-trigger:hover {
+  color: var(--primary-gold);
+}
+
+.about-section__philosophy-trigger svg {
+  width: 20px;
+  height: 20px;
+  color: var(--primary-gold);
+  transition: transform 0.3s var(--ease-luxury);
+}
+
+.about-section__philosophy-item--active .about-section__philosophy-trigger svg {
+  transform: rotate(45deg);
+}
+
+.about-section__philosophy-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s var(--ease-luxury);
+}
+
+.about-section__philosophy-item--active .about-section__philosophy-content {
+  max-height: 200px;
+}
+
+.about-section__philosophy-content p {
+  padding-bottom: var(--space-4);
+  font-size: var(--text-base);
+  line-height: var(--leading-relaxed);
+  color: var(--text-medium);
+  margin: 0;
+}
+
+/* ==========================================
+   CTA & SIGNATURE
+   ========================================== */
+
+.about-section__cta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  flex-wrap: wrap;
+}
+
+.about-section__cta .magnetic-button svg {
+  width: 18px;
+  height: 18px;
+  margin-left: var(--space-2);
+  transition: transform 0.3s var(--ease-luxury);
+}
+
+.about-section__cta .magnetic-button:hover svg {
+  transform: translateX(4px);
+}
+
+.about-section__signature {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.about-section__signature-image {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--primary-gold);
+}
+
+.about-section__signature-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about-section__signature-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.about-section__signature-name {
+  font-family: var(--font-elegant);
+  font-size: var(--text-base);
+  font-weight: var(--font-medium);
+  font-style: italic;
+  color: var(--text-dark);
+}
+
+.about-section__signature-title {
+  font-size: var(--text-sm);
+  color: var(--text-light);
+}
+
+@media (max-width: 640px) {
+  .about-section__cta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-6);
+  }
+}
+
+/* ==========================================
+   BACKGROUND DECORATIONS
+   ========================================== */
+
+.about-section__bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.about-section__bg-shape {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.5;
+}
+
+.about-section__bg-shape--1 {
+  width: 500px;
+  height: 500px;
+  top: -200px;
+  right: -200px;
+  background: radial-gradient(circle, rgba(212, 165, 116, 0.1) 0%, transparent 70%);
+}
+
+.about-section__bg-shape--2 {
+  width: 400px;
+  height: 400px;
+  bottom: -150px;
+  left: -150px;
+  background: radial-gradient(circle, rgba(232, 180, 184, 0.1) 0%, transparent 70%);
+}
+
+/* ==========================================
+   REDUCED MOTION
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .about-section__image-reveal::before,
+  .about-section__image,
+  .about-section__experience-badge,
+  .about-section__float-image,
+  .about-section__feature,
+  .about-section__philosophy-content,
+  .about-section__philosophy-trigger svg {
+    transition: none;
+  }
+  
+  .about-section__image-reveal::before {
+    transform: scaleX(0);
+  }
+  
+  .about-section__image {
+    transform: scale(1);
+  }
+  
+  .about-section__experience-badge,
+  .about-section__float-image {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -1,0 +1,481 @@
+/* ============================================
+   MAGNETIC BUTTON STYLES
+   Premium button with animations
+   ============================================ */
+
+/* ==========================================
+   BASE BUTTON STYLES
+   ========================================== */
+
+.magnetic-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-accent);
+  font-weight: var(--font-semibold);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  border: none;
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
+  transition: 
+    box-shadow 0.4s var(--ease-luxury),
+    background-color 0.3s ease;
+  will-change: transform;
+}
+
+.magnetic-button:focus-visible {
+  outline: 2px solid var(--primary-gold);
+  outline-offset: 3px;
+}
+
+/* ==========================================
+   SIZE VARIANTS
+   ========================================== */
+
+.magnetic-button--sm {
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-sm);
+  min-height: 36px;
+  gap: var(--space-1-5);
+}
+
+.magnetic-button--md {
+  padding: var(--space-3) var(--space-6);
+  font-size: var(--text-base);
+  min-height: 44px;
+  gap: var(--space-2);
+}
+
+.magnetic-button--lg {
+  padding: var(--space-4) var(--space-8);
+  font-size: var(--text-lg);
+  min-height: 52px;
+  gap: var(--space-2-5);
+}
+
+.magnetic-button--xl {
+  padding: var(--space-5) var(--space-10);
+  font-size: var(--text-xl);
+  min-height: 60px;
+  gap: var(--space-3);
+}
+
+/* Icon only buttons */
+.magnetic-button--icon-only.magnetic-button--sm {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+}
+
+.magnetic-button--icon-only.magnetic-button--md {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+}
+
+.magnetic-button--icon-only.magnetic-button--lg {
+  width: 52px;
+  height: 52px;
+  padding: 0;
+}
+
+.magnetic-button--icon-only.magnetic-button--xl {
+  width: 60px;
+  height: 60px;
+  padding: 0;
+}
+
+/* ==========================================
+   PRIMARY VARIANT
+   ========================================== */
+
+.magnetic-button--primary {
+  background-color: var(--primary-gold);
+  color: var(--pure-white);
+}
+
+.magnetic-button--primary:hover {
+  background-color: var(--primary-gold-dark);
+  box-shadow: var(--shadow-gold-md);
+}
+
+.magnetic-button--primary:active {
+  background-color: var(--primary-gold-darker);
+}
+
+/* ==========================================
+   SECONDARY VARIANT
+   ========================================== */
+
+.magnetic-button--secondary {
+  background-color: var(--deep-navy);
+  color: var(--pure-white);
+}
+
+.magnetic-button--secondary:hover {
+  background-color: var(--charcoal);
+  box-shadow: var(--shadow-xl);
+}
+
+/* ==========================================
+   OUTLINE VARIANT
+   ========================================== */
+
+.magnetic-button--outline {
+  background-color: transparent;
+  color: var(--primary-gold);
+  border: 2px solid var(--primary-gold);
+}
+
+.magnetic-button--outline:hover {
+  background-color: rgba(212, 165, 116, 0.1);
+  box-shadow: var(--shadow-gold-sm);
+}
+
+.magnetic-button--outline:active {
+  background-color: rgba(212, 165, 116, 0.2);
+}
+
+/* Dark background version */
+.section--dark .magnetic-button--outline,
+[data-theme="dark"] .magnetic-button--outline {
+  color: var(--primary-gold-light);
+  border-color: var(--primary-gold-light);
+}
+
+/* ==========================================
+   GHOST VARIANT
+   ========================================== */
+
+.magnetic-button--ghost {
+  background-color: transparent;
+  color: var(--text-dark);
+}
+
+.magnetic-button--ghost:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.section--dark .magnetic-button--ghost,
+[data-theme="dark"] .magnetic-button--ghost {
+  color: var(--text-white);
+}
+
+.section--dark .magnetic-button--ghost:hover,
+[data-theme="dark"] .magnetic-button--ghost:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* ==========================================
+   GRADIENT VARIANT
+   ========================================== */
+
+.magnetic-button--gradient {
+  background: var(--gradient-gold);
+  background-size: 200% 200%;
+  color: var(--pure-white);
+  animation: gradientShift 4s ease infinite;
+}
+
+.magnetic-button--gradient:hover {
+  box-shadow: var(--shadow-gold-glow);
+}
+
+@keyframes gradientShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* ==========================================
+   INNER CONTENT
+   ========================================== */
+
+.magnetic-button__inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: inherit;
+  z-index: 2;
+  transition: transform 0.1s ease-out;
+}
+
+.magnetic-button__text {
+  position: relative;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+
+/* ==========================================
+   ICON STYLES
+   ========================================== */
+
+.magnetic-button__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.3s var(--ease-luxury);
+}
+
+.magnetic-button__icon svg {
+  width: 1em;
+  height: 1em;
+}
+
+/* Icon animations */
+.magnetic-button:hover .magnetic-button__icon--right {
+  transform: translateX(4px);
+}
+
+.magnetic-button:hover .magnetic-button__icon--left {
+  transform: translateX(-4px);
+}
+
+/* ==========================================
+   ANIMATED BORDER
+   ========================================== */
+
+.magnetic-button__border {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  background: linear-gradient(
+    var(--angle, 0deg),
+    var(--primary-gold),
+    var(--rose-gold),
+    var(--accent-teal),
+    var(--primary-gold)
+  );
+  -webkit-mask: 
+    linear-gradient(#fff 0 0) content-box, 
+    linear-gradient(#fff 0 0);
+  mask: 
+    linear-gradient(#fff 0 0) content-box, 
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  animation: rotateBorderAngle 4s linear infinite;
+}
+
+.magnetic-button:hover .magnetic-button__border {
+  opacity: 1;
+}
+
+@property --angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes rotateBorderAngle {
+  to {
+    --angle: 360deg;
+  }
+}
+
+/* ==========================================
+   SHIMMER EFFECT
+   ========================================== */
+
+.magnetic-button__shimmer {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.2) 50%,
+    transparent 100%
+  );
+  transform: translateX(-100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.magnetic-button:hover .magnetic-button__shimmer {
+  animation: shimmerEffect 0.8s ease forwards;
+}
+
+@keyframes shimmerEffect {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* ==========================================
+   RIPPLE EFFECT
+   ========================================== */
+
+.magnetic-button__ripples {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.magnetic-button__ripple {
+  position: absolute;
+  transform: translate(-50%, -50%) scale(0);
+  background-color: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  animation: rippleEffect 0.6s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes rippleEffect {
+  to {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0;
+  }
+}
+
+/* ==========================================
+   LOADING STATE
+   ========================================== */
+
+.magnetic-button--loading {
+  pointer-events: none;
+}
+
+.magnetic-button--loading .magnetic-button__text,
+.magnetic-button--loading .magnetic-button__icon {
+  opacity: 0;
+}
+
+.magnetic-button__spinner {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.magnetic-button__spinner-svg {
+  width: 20px;
+  height: 20px;
+  animation: spinnerRotate 1s linear infinite;
+}
+
+.magnetic-button__spinner-svg circle {
+  stroke-dasharray: 60;
+  stroke-dashoffset: 45;
+  stroke-linecap: round;
+}
+
+@keyframes spinnerRotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================
+   DISABLED STATE
+   ========================================== */
+
+.magnetic-button--disabled,
+.magnetic-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ==========================================
+   FULL WIDTH
+   ========================================== */
+
+.magnetic-button--full-width {
+  width: 100%;
+}
+
+/* ==========================================
+   HOVERED STATE (MAGNETIC)
+   ========================================== */
+
+.magnetic-button--hovered {
+  z-index: 10;
+}
+
+/* ==========================================
+   BUTTON GROUP
+   ========================================== */
+
+.button-group {
+  display: inline-flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.button-group--vertical {
+  flex-direction: column;
+}
+
+/* Attached buttons */
+.button-group--attached {
+  gap: 0;
+}
+
+.button-group--attached .magnetic-button {
+  border-radius: 0;
+}
+
+.button-group--attached .magnetic-button:first-child {
+  border-radius: var(--radius-full) 0 0 var(--radius-full);
+}
+
+.button-group--attached .magnetic-button:last-child {
+  border-radius: 0 var(--radius-full) var(--radius-full) 0;
+}
+
+/* ==========================================
+   REDUCED MOTION
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .magnetic-button {
+    transition: none;
+  }
+  
+  .magnetic-button__shimmer,
+  .magnetic-button__ripple,
+  .magnetic-button__border {
+    animation: none;
+    display: none;
+  }
+  
+  .magnetic-button:hover .magnetic-button__icon--right,
+  .magnetic-button:hover .magnetic-button__icon--left {
+    transform: none;
+  }
+}
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+
+@media (max-width: 480px) {
+  .magnetic-button--lg {
+    padding: var(--space-3) var(--space-6);
+    font-size: var(--text-base);
+    min-height: 48px;
+  }
+  
+  .magnetic-button--xl {
+    padding: var(--space-4) var(--space-8);
+    font-size: var(--text-lg);
+    min-height: 52px;
+  }
+}

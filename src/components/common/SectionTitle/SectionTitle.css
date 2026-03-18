@@ -1,0 +1,376 @@
+/* ============================================
+   SECTION TITLE STYLES
+   Premium animated section headings
+   ============================================ */
+
+/* ==========================================
+   BASE STYLES
+   ========================================== */
+
+.section-title {
+  position: relative;
+  margin-bottom: var(--space-12);
+}
+
+/* ==========================================
+   ALIGNMENT VARIANTS
+   ========================================== */
+
+.section-title--left {
+  text-align: left;
+}
+
+.section-title--center {
+  text-align: center;
+}
+
+.section-title--right {
+  text-align: right;
+}
+
+.section-title--center .section-title__line {
+  justify-content: center;
+}
+
+.section-title--left .section-title__line {
+  justify-content: flex-start;
+}
+
+.section-title--right .section-title__line {
+  justify-content: flex-end;
+}
+
+/* ==========================================
+   EYEBROW / TAGLINE
+   ========================================== */
+
+.section-title__eyebrow {
+  font-family: var(--font-accent);
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-luxury);
+  color: var(--primary-gold);
+  margin-bottom: var(--space-4);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.section-title--center .section-title__eyebrow {
+  justify-content: center;
+}
+
+.section-title__eyebrow::before,
+.section-title__eyebrow::after {
+  content: '';
+  width: 30px;
+  height: 1px;
+  background: var(--primary-gold);
+  opacity: 0.5;
+}
+
+.section-title--left .section-title__eyebrow::before {
+  display: none;
+}
+
+.section-title--right .section-title__eyebrow::after {
+  display: none;
+}
+
+/* ==========================================
+   MAIN HEADING
+   ========================================== */
+
+.section-title__heading {
+  font-family: var(--font-display);
+  font-weight: var(--font-semibold);
+  line-height: var(--leading-tight);
+  color: var(--text-dark);
+  margin: 0;
+  padding: 0;
+}
+
+.section-title__text {
+  display: inline-block;
+}
+
+/* Dark mode */
+.section-title--dark .section-title__heading {
+  color: var(--pure-white);
+}
+
+/* ==========================================
+   SIZE VARIANTS
+   ========================================== */
+
+.section-title--sm .section-title__heading {
+  font-size: var(--text-2xl);
+}
+
+.section-title--sm .section-title__subtitle {
+  font-size: var(--text-base);
+  margin-top: var(--space-3);
+}
+
+.section-title--md .section-title__heading {
+  font-size: var(--text-3xl);
+}
+
+.section-title--md .section-title__subtitle {
+  font-size: var(--text-lg);
+  margin-top: var(--space-4);
+}
+
+.section-title--lg .section-title__heading {
+  font-size: var(--text-4xl);
+}
+
+.section-title--lg .section-title__subtitle {
+  font-size: var(--text-xl);
+  margin-top: var(--space-5);
+}
+
+.section-title--xl .section-title__heading {
+  font-size: var(--text-5xl);
+}
+
+.section-title--xl .section-title__subtitle {
+  font-size: var(--text-2xl);
+  margin-top: var(--space-6);
+}
+
+/* ==========================================
+   SUBTITLE
+   ========================================== */
+
+.section-title__subtitle {
+  font-family: var(--font-body);
+  font-weight: var(--font-normal);
+  line-height: var(--leading-relaxed);
+  color: var(--text-medium);
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.section-title--left .section-title__subtitle {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+.section-title--right .section-title__subtitle {
+  margin-left: auto;
+  margin-right: 0;
+}
+
+.section-title--dark .section-title__subtitle {
+  color: var(--text-cream);
+  opacity: 0.8;
+}
+
+/* ==========================================
+   DECORATIVE LINE
+   ========================================== */
+
+.section-title__line {
+  display: flex;
+  align-items: center;
+}
+
+.section-title__line--top {
+  margin-bottom: var(--space-6);
+}
+
+.section-title__line--bottom {
+  margin-top: var(--space-6);
+}
+
+.section-title__line-inner {
+  width: 60px;
+  height: 3px;
+  background: var(--gradient-gold);
+  border-radius: var(--radius-full);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.8s var(--ease-luxury);
+  transition-delay: 0.3s;
+}
+
+.section-title--visible .section-title__line-inner {
+  transform: scaleX(1);
+}
+
+.section-title--left .section-title__line-inner {
+  transform-origin: left;
+}
+
+.section-title--right .section-title__line-inner {
+  transform-origin: right;
+}
+
+/* ==========================================
+   STYLE VARIANTS
+   ========================================== */
+
+/* Default */
+.section-title--default {
+  /* Uses base styles */
+}
+
+/* Elegant - Serif with light weight */
+.section-title--elegant .section-title__heading {
+  font-family: var(--font-elegant);
+  font-weight: var(--font-light);
+  letter-spacing: var(--tracking-wide);
+}
+
+.section-title--elegant .section-title__line-inner {
+  height: 1px;
+  width: 80px;
+  background: var(--primary-gold);
+}
+
+/* Minimal - Clean and simple */
+.section-title--minimal {
+  margin-bottom: var(--space-8);
+}
+
+.section-title--minimal .section-title__eyebrow::before,
+.section-title--minimal .section-title__eyebrow::after {
+  display: none;
+}
+
+.section-title--minimal .section-title__line-inner {
+  height: 2px;
+  width: 40px;
+}
+
+/* Bold - Strong impact */
+.section-title--bold .section-title__heading {
+  font-weight: var(--font-bold);
+  letter-spacing: var(--tracking-tight);
+}
+
+.section-title--bold .section-title__eyebrow {
+  font-size: var(--text-base);
+}
+
+/* Decorated - With ornamental elements */
+.section-title--decorated {
+  padding: 0 var(--space-16);
+}
+
+.section-title__decoration {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  opacity: 0.3;
+}
+
+.section-title__decoration--left {
+  left: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18' fill='none' stroke='%23D4A574' stroke-width='1'/%3E%3Ccircle cx='20' cy='20' r='10' fill='none' stroke='%23D4A574' stroke-width='1'/%3E%3Ccircle cx='20' cy='20' r='3' fill='%23D4A574'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+
+.section-title__decoration--right {
+  right: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18' fill='none' stroke='%23D4A574' stroke-width='1'/%3E%3Ccircle cx='20' cy='20' r='10' fill='none' stroke='%23D4A574' stroke-width='1'/%3E%3Ccircle cx='20' cy='20' r='3' fill='%23D4A574'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+
+/* ==========================================
+   HIGHLIGHT WORD
+   ========================================== */
+
+.section-title__highlight {
+  color: var(--primary-gold);
+  position: relative;
+}
+
+.section-title__highlight::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 0.1em;
+  background: var(--primary-gold);
+  opacity: 0.3;
+}
+
+/* ==========================================
+   ANIMATION STATES
+   ========================================== */
+
+.section-title--visible .section-title__eyebrow,
+.section-title--visible .section-title__heading,
+.section-title--visible .section-title__subtitle {
+  /* Animation handled by AnimatedText component */
+}
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+
+@media (max-width: 768px) {
+  .section-title {
+    margin-bottom: var(--space-8);
+  }
+  
+  .section-title--xl .section-title__heading {
+    font-size: var(--text-4xl);
+  }
+  
+  .section-title--lg .section-title__heading {
+    font-size: var(--text-3xl);
+  }
+  
+  .section-title--md .section-title__heading {
+    font-size: var(--text-2xl);
+  }
+  
+  .section-title__subtitle {
+    max-width: 100%;
+    padding: 0 var(--space-4);
+  }
+  
+  .section-title--decorated {
+    padding: 0;
+  }
+  
+  .section-title__decoration {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .section-title__eyebrow {
+    font-size: var(--text-xs);
+  }
+  
+  .section-title__eyebrow::before,
+  .section-title__eyebrow::after {
+    width: 20px;
+  }
+  
+  .section-title--xl .section-title__heading {
+    font-size: var(--text-3xl);
+  }
+  
+  .section-title--lg .section-title__heading {
+    font-size: var(--text-2xl);
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .section-title__line-inner {
+    transform: scaleX(1);
+    transition: none;
+  }
+}
